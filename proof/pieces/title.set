@@ -1,0 +1,58 @@
+inline C857
+track 07EC
+keep 07EC
+split C481-C488 X
+split C492-C49D Y 0001
+# The graphics, as in load.set
+split C8C6-C8E1 0006 0005
+split C8D6-C8E1 Y
+track 0005
+loose C9D1 65535
+loose C9D7 65535
+loose C9EA 65535
+loose C9FD 65535
+loose CA21 65535
+split CC9D-CCB2 Y
+# Behind the sound the time doesn't matter
+untimed C09A
+split CBB9-CBC5 0021
+loose 1:AED9 65535
+loose 1:AEFE 65535
+loose 1:AF29 65535
+loose 1:AF36 65535
+loose 1:AF3B 65535
+loose 1:AF45 65535
+loose 1:AF5F 65535
+loose 1:AF63 65535
+loose 1:AF65 65535
+loose 1:AF69 65535
+loose 1:AF71 65535
+loose 1:AF79 65535
+loose 1:AFA2 65535
+loose 1:AFA5 65535
+loose 1:AFA7 65535
+loose 1:AFAB 65535
+loose 1:AFAF 65535
+loose 1:AFF1 65535
+loose 1:AFF7 65535
+loose 1:AFFC 65535
+loose 1:B025 65535
+track 0700-0765
+split C7CB-C7D3 A
+split C217-C220 A 0021
+split CB60-CBC5 0021
+split CB60-CB7D A
+split CB6B-CBB7 0002
+split CB6E-CB74 X
+split CB7D-CBB7 0000 X
+split CB7F-CBB7 Y
+split CBBD-CBC5 X
+split CA61-CB35 0021
+split CAF8-CB34 X
+split CCB8-CD2B 0021
+# What the table and the idle loop say, once it is cleared
+track 0018 001B-001C 0021-0023 002C 0030 0036 0038-0039 003B 0040-0041 0058 0060 0062-0065 0068-0069 0075-0077 0079 0080-0083 0090-0091 00AA 00D0 00D4 00DF 00FC 010B 0120 0123 0129 0324-0333 0388-0397 0438-0457 04B8-04C7 0528-0537 0548-0557 0598-05A7 0700
+# What the table asks for at C0AB
+track 0148-014B 011E 011F 015A-015F 013C 013E
+# For the table of T2
+track 00B0-00B1 0578-0587 05A8-05B7

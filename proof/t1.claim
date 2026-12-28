@@ -1,0 +1,11 @@
+span-claim 1
+conflicts on
+mark C011
+deep C060 BD
+goal 0018=06
+goal 0018=05 0030=~00
+goal 0018=05 002C=08,09
+stop C2B1
+stop C3D6 0022=~00
+stop E740
+show 0018=~02 | X=00-0F 0528+X=11 04B8+X=03 0030=00 0578+X=*

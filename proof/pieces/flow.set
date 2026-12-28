@@ -1,0 +1,82 @@
+inline C857
+group 0018 002C
+# The table jumps: which table, and which entry
+split C23D-C24A 0018
+split CE27-CE32 002C
+split C857-C86D 0000 0002 Y 0021
+# The clearing: what is 0 already matters to the pairs of the table
+split C481-C488 X 002C
+split C492-C49D Y 0001
+track 0018
+track 002C
+track 0064
+track 0075
+track 0060
+track 04B8-04C7
+track 0528-0537
+track 0324-0333
+track 0548-0557
+track 0578-0587
+track 0598-05A7
+track 07EC
+# The title: how many players, and whether the picture still scrolls
+track 00FD
+split C3D2-C3D8 0022
+split C455-C47A X
+split C217 A
+split C2EF-C2F1 A
+# The level's header
+split CE6A-CE73 X
+# Where the level is
+follow 0065 0068
+follow 0065 0075
+follow 0029 0065
+follow 0060 0061
+split CEEE-CEFA 0038 0058 0064
+split CEFA-CF09 0058
+split D031-D035 0058
+# The time that is left of a lost game: 0 is the end
+split D031 0029
+split D01E 0058
+split CF0A-CF10 0058
+split CF27-CF2D 0058
+follow 0064 0065
+split D02E 0058 0064
+split CF2E-CF3E 002C
+# The list
+# These five bytes tell the 110 lists of play apart
+split CEFA-CF09 0021 0701 0719 0722 0724
+split CCB7 0701 0719 0722 0724
+split CD2B 0701
+split C89B 0701
+split D16B 0021 0701 0719 0722 0724
+split D01E-D035 0021 0701 0719 0722 0724
+split C23B-C330 0021
+split C3BC-C3F9 0021
+# The same behind a jump into a neighbour, whose RTS is ours
+split C182 0021
+split C192 0021
+split C145 0021
+split C0F6 0021
+split C8C3 0021
+split D0CF 0021
+split D16B 0021
+split CCB7 0021
+split CD2B 0021
+split C89B 0021
+split CAA5 0021
+split CB2E 0021
+split CBC5 0021
+split CE27-D063 0021
+split C3F9-C40C 0021
+track 0700-0765
+follow 0064 0082
+follow 0060 0065
+follow 0061 0063
+follow 0064 0075
+track 0065
+keep 0065
+keep 0075
+# Behind the wall the picture stands at column 10
+follow 0060 0064
+follow 0062 0064

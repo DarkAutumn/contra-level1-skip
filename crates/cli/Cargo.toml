@@ -1,0 +1,16 @@
+[package]
+name = "contra-cli"
+description = "Runs, compares and measures Contra (US) on contra-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "contra"
+path = "src/main.rs"
+
+[dependencies]
+contra-core = { path = "../core" }
+sha1_smol = "1.0"

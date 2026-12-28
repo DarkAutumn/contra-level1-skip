@@ -1,0 +1,21 @@
+# The workspace is here and not in the project's root: Cargo looks for a workspace in every parent folder, and
+# `rattle/`, where the compiler is built, must not have one of ours above it.
+[workspace]
+resolver = "3"
+members = ["core", "cli"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# The tests run whole games, so they are optimised, but keep the checks that a release build leaves out.
+[profile.test]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true

@@ -1,0 +1,37 @@
+# Which slot gets which type
+slot 0528+[0083] 04B8+[0083]
+follow 04B8-04C7 0528-0537
+follow 0528-0537 0598-05A7
+follow 0324-0333 0528-0537
+follow 0083 X
+keep X Y A 0008 0010 0011 0083
+# The enemies of a screen: a record's bytes are exact
+split 2:B419-2:B4AE 0064 0082
+split 2:B43D-2:B4AE Y
+split 2:B47B X
+split 2:B47E-2:B49F X
+# The loader's calls keep the screen and the record apart
+split EDCE 0064 0082
+split EDD8 0064 0082
+split EDD9 0064 0082
+split EDE7 0064 0082
+split EE47-EE8C X 0528+X
+split EE47 0064 0082
+split EE8C 0064 0082
+# Part of filling a slot, where X is known
+inline EE0A
+# Soldiers
+split 2:B534-2:B656 0079
+split 2:B6F6 X
+# Which soldiers a screen has, FF among them: none
+split 2:B6B4-2:B6F9 Y
+split 2:B755 X
+split C857-C86D Y A
+track 0008-000F
+# The pointer to the level's table
+track 0080 0081
+along C139 Y
+along C145 b
+slot 0588+X 0578+X 0598+X
+# What kind of item a slot holds, 0-4
+slot 05A8+X

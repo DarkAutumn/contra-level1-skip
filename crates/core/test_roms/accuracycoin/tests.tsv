@@ -1,0 +1,148 @@
+# Where AccuracyCoin.nes (github.com/100thCoin/AccuracyCoin, commit df7b38b3) keeps the result of each test, from its AccuracyCoin.asm.
+0405	CPU Behavior / ROM is not writable
+0403	CPU Behavior / RAM Mirroring
+044D	CPU Behavior / PC Wraparound
+0474	CPU Behavior / The Decimal Flag
+0475	CPU Behavior / The B Flag
+0406	CPU Behavior / Dummy read cycles
+0407	CPU Behavior / Dummy write cycles
+0408	CPU Behavior / Open Bus
+047D	CPU Behavior / All NOP instructions
+046E	Addressing mode wraparound / Absolute Indexed
+046F	Addressing mode wraparound / Zero Page Indexed
+0470	Addressing mode wraparound / Indirect
+0471	Addressing mode wraparound / Indirect, X
+0472	Addressing mode wraparound / Indirect, Y
+0473	Addressing mode wraparound / Relative
+0409	Unofficial Instructions: SLO / $03 SLO indirect,X
+040A	Unofficial Instructions: SLO / $07 SLO zeropage
+040B	Unofficial Instructions: SLO / $0F SLO absolute
+040C	Unofficial Instructions: SLO / $13 SLO indirect,Y
+040D	Unofficial Instructions: SLO / $17 SLO zeropage,X
+040E	Unofficial Instructions: SLO / $1B SLO absolute,Y
+040F	Unofficial Instructions: SLO / $1F SLO absolute,X
+0419	Unofficial Instructions: RLA / $23 RLA indirect,X
+041A	Unofficial Instructions: RLA / $27 RLA zeropage
+041B	Unofficial Instructions: RLA / $2F RLA absolute
+041C	Unofficial Instructions: RLA / $33 RLA indirect,Y
+041D	Unofficial Instructions: RLA / $37 RLA zeropage,X
+041E	Unofficial Instructions: RLA / $3B RLA absolute,Y
+041F	Unofficial Instructions: RLA / $3F RLA absolute,X
+0420	Unofficial Instructions: SRE / $43 SRE indirect,X
+047F	Unofficial Instructions: SRE / $47 SRE zeropage
+0422	Unofficial Instructions: SRE / $4F SRE absolute
+0423	Unofficial Instructions: SRE / $53 SRE indirect,Y
+0424	Unofficial Instructions: SRE / $57 SRE zeropage,X
+0425	Unofficial Instructions: SRE / $5B SRE absolute,Y
+0426	Unofficial Instructions: SRE / $5F SRE absolute,X
+0427	Unofficial Instructions: RRA / $63 RRA indirect,X
+0428	Unofficial Instructions: RRA / $67 RRA zeropage
+0429	Unofficial Instructions: RRA / $6F RRA absolute
+042A	Unofficial Instructions: RRA / $73 RRA indirect,Y
+042B	Unofficial Instructions: RRA / $77 RRA zeropage,X
+042C	Unofficial Instructions: RRA / $7B RRA absolute,Y
+042D	Unofficial Instructions: RRA / $7F RRA absolute,X
+042E	Unofficial Instructions: *AX / $83 SAX indirect,X
+042F	Unofficial Instructions: *AX / $87 SAX zeropage
+0430	Unofficial Instructions: *AX / $8F SAX absolute
+0431	Unofficial Instructions: *AX / $97 SAX zeropage,Y
+0432	Unofficial Instructions: *AX / $A3 LAX indirect,X
+0433	Unofficial Instructions: *AX / $A7 LAX zeropage
+0434	Unofficial Instructions: *AX / $AF LAX absolute
+0435	Unofficial Instructions: *AX / $B3 LAX indirect,Y
+0436	Unofficial Instructions: *AX / $B7 LAX zeropage,Y
+0437	Unofficial Instructions: *AX / $BF LAX absolute,Y
+0438	Unofficial Instructions: DCP / $C3 DCP indirect,X
+0439	Unofficial Instructions: DCP / $C7 DCP zeropage
+043A	Unofficial Instructions: DCP / $CF DCP absolute
+043B	Unofficial Instructions: DCP / $D3 DCP indirect,Y
+043C	Unofficial Instructions: DCP / $D7 DCP zeropage,X
+043D	Unofficial Instructions: DCP / $DB DCP absolute,Y
+043E	Unofficial Instructions: DCP / $DF DCP absolute,X
+043F	Unofficial Instructions: ISC / $E3 ISC indirect,X
+0440	Unofficial Instructions: ISC / $E7 ISC zeropage
+0441	Unofficial Instructions: ISC / $EF ISC absolute
+0442	Unofficial Instructions: ISC / $F3 ISC indirect,Y
+0443	Unofficial Instructions: ISC / $F7 ISC zeropage,X
+0444	Unofficial Instructions: ISC / $FB ISC absolute,Y
+0445	Unofficial Instructions: ISC / $FF ISC absolute,X
+0446	Unofficial Instructions: SH* / $93 SHA indirect,Y
+0447	Unofficial Instructions: SH* / $9F SHA absolute,Y
+0448	Unofficial Instructions: SH* / $9B SHS absolute,Y
+0449	Unofficial Instructions: SH* / $9C SHY absolute,X
+044A	Unofficial Instructions: SH* / $9E SHX absolute,Y
+044B	Unofficial Instructions: SH* / $BB LAE absolute,Y
+0410	Unofficial Immediates / $0B ANC immediate
+0411	Unofficial Immediates / $2B ANC immediate
+0412	Unofficial Immediates / $4B ASR immediate
+0413	Unofficial Immediates / $6B ARR immediate
+0414	Unofficial Immediates / $8B ANE immediate
+0415	Unofficial Immediates / $AB LXA immediate
+0416	Unofficial Immediates / $CB AXS immediate
+0417	Unofficial Immediates / $EB SBC immediate
+0461	CPU Interrupts / Interrupt flag latency
+0462	CPU Interrupts / NMI Overlap BRK
+0463	CPU Interrupts / NMI Overlap IRQ
+046C	APU Registers and DMA tests / DMA + Open Bus
+0488	APU Registers and DMA tests / DMA + $2002 Read
+044C	APU Registers and DMA tests / DMA + $2007 Read
+044F	APU Registers and DMA tests / DMA + $2007 Write
+045D	APU Registers and DMA tests / DMA + $4015 Read
+045E	APU Registers and DMA tests / DMA + $4016 Read
+046B	APU Registers and DMA tests / DMC DMA Bus Conflicts
+0477	APU Registers and DMA tests / DMC DMA + OAM DMA
+0479	APU Registers and DMA tests / Explicit DMA Abort
+0478	APU Registers and DMA tests / Implicit DMA Abort
+0465	APU Tests / Length Counter
+0466	APU Tests / Length Table
+0467	APU Tests / Frame Counter IRQ
+0468	APU Tests / Frame Counter 4-step
+0469	APU Tests / Frame Counter 5-step
+046A	APU Tests / Delta Modulation Channel
+045C	APU Tests / APU Register Activation
+045F	APU Tests / Controller Strobing
+047A	APU Tests / Controller Clocking
+0460	CPU Behavior 2 / Instruction Timing
+046D	CPU Behavior 2 / Implied Dummy Reads
+048B	CPU Behavior 2 / Branch Dummy Reads
+047C	CPU Behavior 2 / JSR Edge Cases
+0490	CPU Behavior 2 / Internal Data Bus
+0496	CPU Behavior 2 / DMA Landing on Write
+0497	CPU Behavior 2 / DMC Reload Timing
+0498	CPU Behavior 2 / DMC Playback Rate
+0485	PPU Behavior / CHR ROM is not writable
+0404	PPU Behavior / PPU Register Mirroring
+044E	PPU Behavior / PPU Register Open Bus
+0476	PPU Behavior / PPU Read Buffer
+047E	PPU Behavior / Palette RAM Quirks
+0450	PPU VBlank Timing / VBlank beginning
+0451	PPU VBlank Timing / VBlank end
+0452	PPU VBlank Timing / NMI Control
+0453	PPU VBlank Timing / NMI Timing
+0454	PPU VBlank Timing / NMI Suppression
+0455	PPU VBlank Timing / NMI at VBlank end
+0456	PPU VBlank Timing / NMI disabled at VBlank
+0459	Sprite Evaluation / Sprite overflow behavior
+0457	Sprite Evaluation / Sprite 0 Hit behavior
+048D	Sprite Evaluation / $2002 flag timing
+0489	Sprite Evaluation / Suddenly Resize Sprite
+0494	Sprite Evaluation / Misaligned OAM DMA
+0458	Sprite Evaluation / Arbitrary Sprite zero
+045A	Sprite Evaluation / Misaligned OAM behavior
+047B	Sprite Evaluation / OAM Corruption
+0482	PPU Misc. / t Register Quirks
+045B	PPU Misc. / Address $2004 behavior
+0480	PPU Misc. / INC $4014
+0486	PPU Misc. / Rendering Flag Behavior
+048A	PPU Misc. / $2007 read w/ rendering
+048C	PPU Misc. / $2004 Stress Test
+048E	PPU Misc. / $2007 Stress Test
+0481	Advanced Background Evaluation / Attributes As Tiles
+0483	Advanced Background Evaluation / Stale BG Shift Registers
+0487	Advanced Background Evaluation / BG Serial In
+0491	Advanced Background Evaluation / ALE + Read
+0492	Advanced Background Evaluation / Hybrid Addresses
+0484	Advanced Sprite Evaluation / Sprites On Scanline 0
+048F	Advanced Sprite Evaluation / Stale Sprite Shift Regs
+0493	Advanced Sprite Evaluation / Frozen OAM2 Increment
+0495	Advanced Sprite Evaluation / Misaligned OAM2 Address

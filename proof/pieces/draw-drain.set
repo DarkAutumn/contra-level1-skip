@@ -1,0 +1,12 @@
+# By length: a list is known by it
+split CBC9-CC7F 0021
+# Tiles: X is the place, 0000 and 0001 count
+split CC47-CC7F X
+split CC4A-CC7F Y
+split CC58-CC7F 0000
+split CC5E-CC7F 0001
+# Text: Y is the place
+split CBD1-CC41 Y
+split CBE8-CC0A X
+# A letter is told from FF by its value
+wide CC32

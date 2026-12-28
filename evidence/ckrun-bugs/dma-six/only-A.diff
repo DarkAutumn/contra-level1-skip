@@ -1,0 +1,14 @@
+--- a/ratnes/tools/clocked/clocked.c	2026-12-25 05:41:06.239711223 -0500
++++ only-A.c	2026-12-25 09:40:26.725526682 -0500
+@@ -278,8 +278,10 @@
+     dmc_ticks(s, cyc - 1u);
+     uint64_t then = cyc + (is_get(cyc) ? 3u : 2u);
+     if (!(v & 0x10u)) {
++        if (s->left) s->stops = then;
++        else if (s->full && s->tick + (uint64_t)(s->bits - 1u) * s->period < then && s->bits == 1)
++            fprintf(stderr, "A, no DMA for a sample that had ended: frame %u, cycle %llu\n", (unsigned)s->frame, (unsigned long long)cyc);
+         s->left = 0;
+-        s->stops = then;
+         if (s->request != CK_NEVER && s->kind == 1 && s->request > then) s->request = CK_NEVER;
+         return;
+     }

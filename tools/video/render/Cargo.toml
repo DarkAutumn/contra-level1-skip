@@ -1,0 +1,15 @@
+# Its own workspace, so that it adds nothing to the build of `crates/`.
+[workspace]
+
+[package]
+name = "video-render"
+description = "Runs an input on contra-core and writes the picture, the RAM and the sound registers of each frame"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+contra-core = { path = "../../../crates/core" }
+
+[profile.release]
+codegen-units = 1

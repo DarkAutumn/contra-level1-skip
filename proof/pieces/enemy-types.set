@@ -1,0 +1,77 @@
+# The slot that runs, by its type and routine, whichever it is
+slot 0528+[0083] 04B8+[0083]
+slot 0324+X
+follow 04B8-04C7 0528-0537
+follow 0528-0537 0598-05A7
+follow 0324-0333 0528-0537
+follow 0083 X
+keep X Y A 0008 0010 0011 0083
+split E659-E686 0528+X 04B8+X
+split 0:8007-0:8D18 0528+X 04B8+X
+split E736-E822 0528+X 04B8+X
+split E837-E8C6 0528+X 04B8+X
+# A call that fills another slot
+split 0:82DC 0083
+split 0:8450 0083
+split 0:885A 0083
+split 0:8A79 0083
+split EAAB-EAE9 0083 04B8+X
+split EDCA-EDD8 0083 04B8+X
+split F2BE-F333 0083 04B8+X
+split EE47-EE8C X 0528+X
+split EACB X
+split F2EE X
+# Part of filling a slot, where X is known
+inline EE0A
+# The bridge has routine 6 for a moment
+split 0:8C68-0:8C70 X
+split 0:8CF0-0:8D18 X
+split E81A-E822 X
+# The width of a soldier's state
+slot 0548+X 0548+Y 0598+X 0598+Y
+split EB0C-EB1B 0598+X
+split E74E-E761 0598+X
+# Helpers with several ways out, a contract for each routine number
+split EC27-EC48 04B8+X
+split E087-E12F 04B8+X
+split EBAA-EC26 0528+X 04B8+X
+split ECC7-ED4B 04B8+X
+split F41A-F5AB 04B8+X
+# Only a picture is read
+loose 0:8B1A 4096
+loose E800 4096
+# It takes its table's address off the stack
+inline C857
+split C857-C86D Y A
+track 0008-000F
+# The bridge stands at height 80, so what it clears lies in 0680-06E4
+split 0:8C96-0:8C99 A
+split 0:8C99-0:8CA8 Y
+follow 0012 0013
+split EA2A-EA43 A
+split EA31-EA43 0013
+split EA45-EA63 0001
+split EA45-EAA6 0004
+split EA58-EA5D A
+split EA68-EAA6 0007
+keep 0004 0007
+# The list: each length apart in what draws, up to the writer. Behind it relations say which header bytes go with a length
+track 0021
+split EBAA 0021
+split EBB5-EBC8 0021
+split 0:82A4 0021
+split 0:850E 0021
+split 0:8B96-0:8B99 0021
+# Kept where a list that something was put on meets one without. The bytes are those of draw.headers, for each length of the entry
+follow 0021 0700-0702
+follow 0021 0706-070D
+follow 0021 0718-074C
+along C139 Y
+along C145 b
+# The door's hit points
+slot 0578+X 0598+X
+slot 0578+[0083] 0598+[0083]
+split 0:82E4 A
+slot 05A8+X
+# At the jump the slot by its number: the door's hit points hang on it
+split E673-E678 X

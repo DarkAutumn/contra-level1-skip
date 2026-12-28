@@ -1,0 +1,11 @@
+909a910,919
+>             { /* dots_to may have moved the next vertical blank in this access: plan the frame's end again */
+>                 extern unsigned long stale;
+>                 uint64_t see0 = c->see;
+>                 plan(c);
+>                 if (c->see != see0) {
+>                     stale++;
+>                     fprintf(stderr, "stale plan: frame %u, cycle %llu, access by %04X, NMI seen from cycle %llu, not %llu\n", s->frame,
+>                             (unsigned long long)cyc, at, (unsigned long long)c->see, (unsigned long long)see0);
+>                 }
+>             }

@@ -1,0 +1,52 @@
+# What each tick of the sound leaves
+track 0120
+track 0700-0765
+track 07EC
+# Pointers into the level's pictures. What they read goes into the list or decides nothing
+loose DE83 65535
+loose DE90 65535
+loose DE9A 65535
+loose DEA7 65535
+loose DF79 65535
+split C1E9-C1EE 0021
+split DC4B-DCD8 0021
+split DC4B-DC7E 0075 0060
+split DC6F-DC76 0068
+split DC78-DC8D 0060
+wide DC78
+split DC7A-DC8D 0065
+split DC7C-DC8D 0064
+along DE8D 0011
+along DFFF 0011
+split DC95-DCC2 0065 0060
+split DCCA-DCD5 0065 0060
+follow 0065 0075
+follow 0058 0064
+follow 0058 0075
+follow 0064 0082
+follow 0029 0065
+follow 0060 0062
+follow 0060 0061
+follow 0060 0065
+follow 0061 0063
+split DBEE-DC19 0060 0061
+split DE1A-DEBD 0021 X
+split DE65-DEBB 0010
+split DB9D-DBAB 0064
+split DE41-DE55 0062
+split DF48-DF95 0021 X
+split DF63-DF93 0000
+split DF6A-DF93 0010
+split DFFF-E076 X
+# The next screen's supertiles, packed: known byte by byte
+split E16C-E17F A X Y
+split E162-E16B 0064
+split E17D-E1D7 X Y
+split E176-E1D7 0000 0001
+split E1AC-E1D7 0002
+split E1C4-E1D7 0003
+track 0017
+loose E067 32
+split DC9B-DCC9 0064
+# A lost game scrolls on for what is left of 0029
+split DC61-DC7A 0029

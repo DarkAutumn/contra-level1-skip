@@ -1,0 +1,62 @@
+# The disassembly, with the user's own ROM in it. rattle/ and ratnes/ are checkouts beside this folder.
+/nes-contra-us/
+
+# Built, downloaded or generated here.
+/bin/
+/bootstrap.log
+__pycache__/
+target/
+
+# Never commit a ROM or anything made from one: RAM traces, savestates, labels, extracted assets.
+*.nes
+*.fds
+*.unf
+*.unif
+*.dbg
+*.trace
+*.ram
+*.ramtrace*
+*.state
+*.sav
+*.bin
+
+# The core's test programs and their notes are fetched: crates/core/fetch-test-roms.sh.
+/crates/core/test_roms/apu/*
+/crates/core/test_roms/cpu/*
+/crates/core/test_roms/ppu/*
+/crates/core/test_roms/fetched/
+!/crates/core/test_roms/apu/dpcmletterbox.txt
+
+# No video and no pictures of the game.
+*.mp4
+*.mkv
+*.avi
+*.webm
+*.png
+
+# Logs of long jobs.
+/*.log
+
+# Worktrees of agents working side by side.
+/wt/
+crates/target[0-9]/
+
+# Parts of the map that scripts write from the ROM (proof/pieces/README.md), and maps. player.piece is written by hand.
+/proof/pieces/*.piece
+!/proof/pieces/player.piece
+/proof/pieces/draw.contracts
+/proof/pieces/sounds.tsv
+/proof/pieces/sound.*
+*.map
+/proof/risky.tsv
+
+# Our test programs: short pieces are the same as in Contra (evidence/ckrun-bugs/README.md).
+/evidence/ckrun-bugs/programs.txt
+
+/proof/writers.tsv
+
+# The rules of this machine and its owner.
+/AGENTS.local.md
+
+# The owner's own files. Nobody else touches them.
+/video/

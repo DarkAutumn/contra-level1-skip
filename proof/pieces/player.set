@@ -1,0 +1,46 @@
+inline C857
+track 07EC
+# The table jumps: which table, and which entry
+split C857-C86D Y A
+# Bullets: a slot by its kind and routine, whichever it is
+slot 0388+X 0438+X
+split 6:B961-6:B989 0388+X 0438+X
+# The picture for a frame's number: only a byte is read
+loose 2:B0A2 4096
+# A shot: the weapon 0008, and 0011 who fired it
+track 0008-000F
+track 0011
+track 0017
+split 6:B3DF-6:B473 Y 0008
+# The search for a free slot: X with the count of tries
+split 6:B565-6:B5A6 X 0000
+split 6:B4CA-6:B4E2 X 0017
+split 6:B508-6:B53B X Y 0000 0010
+split 6:B5D5-6:B5E9 000E
+# The player's state: a routine that ends it knows which one it is
+track 0090
+split D4A0-D5E7 0090
+# How far he walks in this frame: 0, 1 or FF. The scroll takes it over
+track 0096
+track 0098
+split D5F8-D634 0096 0098
+split DA0B-DA4A 0096 0098
+# What the next frame needs: whether the game is over, and where the picture is
+follow 0038 0068
+split D371-D3B3 0038
+# 58 is 0B up to the wall and FF from the moment on in which the scroll to it began; 64 is the screen, 0B or 0C there
+group 0058 0064
+track 0065
+track 0068
+follow 0065 0068
+follow 0065 0075
+follow 0064 0065
+keep 0065
+keep 0075
+# The pixel at which the scroll to the wall starts, and its timer: every value by itself
+wide E146
+split E149-E14E 0065
+wide D37E
+split D380-D382 A
+# What each tick of the sound leaves
+track 0120

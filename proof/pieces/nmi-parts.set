@@ -1,0 +1,33 @@
+# What each tick of the sound leaves
+track 0120
+# The last 0 behind the list: by its length
+track 0700-0765
+track 07EC
+split CBB9-CBC5 0021
+# 32 colours, each its own row, so that the cycles are known
+split CC9D-CCB2 Y
+# The start of the sound engine, as in start.set
+split 1:879E-1:88A7 0122 00EB 00EA 00EC 00ED X
+track 010B 0129
+# Sprites: the buffer is 0200-02FF, or up to 0302 for an offset that is no multiple of 4; pictures are read through a pointer
+loose 1:AED9 65535
+loose 1:AEFE 65535
+loose 1:AF29 65535
+loose 1:AF36 65535
+loose 1:AF3B 65535
+loose 1:AF45 65535
+loose 1:AF5F 65535
+loose 1:AF63 65535
+loose 1:AF65 65535
+loose 1:AF69 65535
+loose 1:AF71 65535
+loose 1:AF79 65535
+loose 1:AFA2 65535
+loose 1:AFA5 65535
+loose 1:AFA7 65535
+loose 1:AFAB 65535
+loose 1:AFAF 65535
+loose 1:AFF1 65535
+loose 1:AFF7 65535
+loose 1:AFFC 65535
+loose 1:B025 65535

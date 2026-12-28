@@ -1,0 +1,29 @@
+follow 00E0 00E1
+follow 00E4 00E5
+follow 00EC 00ED
+follow 00E8 00E9
+flags 1:870F 02
+track 00E6
+track 00EE
+track 00EF
+track 0121
+flags 1:8641 01
+flags 1:8650 01
+track 0122
+track 00EB
+track 00E4
+track 00E7
+track 0125
+track 0124
+track 0126
+wide 1:8474
+wide 1:8481
+wide 1:83B0
+wide 1:857A
+track 0127
+follow 0170 A
+follow 010A A
+keep 014C
+wide 1:8305
+follow 0109 A
+wide 1:8633

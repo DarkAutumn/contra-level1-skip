@@ -1,0 +1,76 @@
+table ../table.set
+floor 0197
+split 001B
+
+# 0120=05 is what each tick of the sound leaves. The lag handler asks for it, so all calm rows carry it
+# A frame of the player with his bullets, in the four cases of play that flow tells apart: up to the wall,
+contract 0 routine set_frame_scroll_draw_player_bullets_on
+at B3-F4
+row D371 i=0 001B=01 0018=05 002C=04 0038=00 0058=0B 0064:{00-0A} 0075=00 0120=05
+
+# on the wall's screen, where he starts the scroll by himself,
+contract 1 routine set_frame_scroll_draw_player_bullets_wall
+at B3-F4
+row D371 i=0 001B=01 0018=05 002C=04 0038=00 0058=0B 0064=0B 0065:{00-A0} 0075=00 0120=05
+
+# while the picture scrolls to the wall,
+contract 2 routine set_frame_scroll_draw_player_bullets_auto
+at B3-F4
+row D371 i=0 001B=01 0018=05 002C=04 0038=00 0058=FF 0064=0B 0065:{A0-FF} 0075:{01-60} 0075~0065:{00:*;01:FF;02:FE;03:FD;04:FC;05:FB;06:FA;07:F9;08:F8;09:F7;0A:F6;0B:F5;0C:F4;0D:F3;0E:F2;0F:F1;10:F0;11:EF;12:EE;13:ED;14:EC;15:EB;16:EA;17:E9;18:E8;19:E7;1A:E6;1B:E5;1C:E4;1D:E3;1E:E2;1F:E1;20:E0;21:DF;22:DE;23:DD;24:DC;25:DB;26:DA;27:D9;28:D8;29:D7;2A:D6;2B:D5;2C:D4;2D:D3;2E:D2;2F:D1;30:D0;31:CF;32:CE;33:CD;34:CC;35:CB;36:CA;37:C9;38:C8;39:C7;3A:C6;3B:C5;3C:C4;3D:C3;3E:C2;3F:C1;40:C0;41:BF;42:BE;43:BD;44:BC;45:BB;46:BA;47:B9;48:B8;49:B7;4A:B6;4B:B5;4C:B4;4D:B3;4E:B2;4F:B1;50:B0;51:AF;52:AE;53:AD;54:AC;55:AB;56:AA;57:A9;58:A8;59:A7;5A:A6;5B:A5;5C:A4;5D:A3;5E:A2;5F:A1;60:A0} 0120=05
+
+# and in front of it.
+contract 3 routine set_frame_scroll_draw_player_bullets_end
+at B3-F4
+row D371 i=0 001B=01 0018=05 002C=04 0038=00 0058=FF 0064=0C 0065=00 0075=00 0120=05
+
+# In a pause
+contract 4 routine draw_player_bullet_sprites
+at B3-F4
+row D38B i=0 001B=01 0120=05
+
+contract 5 routine load_bank_2_set_players_paused_sprite_attr
+at B3-F4
+row C20F i=0 001B=01 0120=05
+
+# Points and the extra life, for player 1. The enemies' piece has them for itself too
+contract 6 routine add_player_score
+at B3-F4
+row C4A8 i=0 001B=01 Y=00 0120=05
+
+contract 7 routine add_player_low_score
+at B3-F4
+row C4A0 i=0 001B=01 Y=00 0120=05
+
+# The enemies call it only in state 1
+contract 8 routine kill_player
+at B3-F4
+row D54A i=0 001B=01 X=00 0090=01 0120=05
+
+contract 9 routine play_sound assumed
+writes 001B 00E0-00EF 0100-0185
+puts 07ED={00-07}
+exit C182 b<b X<X Y<Y i=0 001B=01 0120=05
+row C16B i=0 001B=01 A:{03,0A,0C,0E,10,12,20,52} 0120=05
+
+contract 10 routine load_bank_number assumed
+writes 001B 00E0-00EF 0100-0185
+puts 07EC={00-07} 07ED={00-07}
+exit C145 b=0 A=00 Y=00 i=0 001B=01 07EC<b X<X Y<Y 0120=05
+exit C145 b=1 A=01 Y=01 i=0 001B=01 07EC<b X<X Y<Y 0120=05
+exit C145 b=2 A=02 Y=02 i=0 001B=01 07EC<b X<X Y<Y 0120=05
+exit C145 b=3 A=03 Y=03 i=0 001B=01 07EC<b X<X Y<Y 0120=05
+exit C145 b=4 A=04 Y=04 i=0 001B=01 07EC<b X<X Y<Y 0120=05
+exit C145 b=5 A=05 Y=05 i=0 001B=01 07EC<b X<X Y<Y 0120=05
+exit C145 b=6 A=06 Y=06 i=0 001B=01 07EC<b X<X Y<Y 0120=05
+exit C145 b=7 A=07 Y=07 i=0 001B=01 07EC<b X<X Y<Y 0120=05
+row C139 i=0 001B=01 Y:{00-07} 0120=05
+
+contract 11 handler lag assumed
+writes 001B 00E0-00EF 0100-0185
+puts 07ED={01}
+exit b<b v=0 q=0 i=0 001B=01 0120=05
+row C060 i=0 q=0 t=19456 001B=01 0120=05
+
+contract 12 handler lag_quiet assumed
+exit b<b v=0 q=0 i=0 001B=81
+row C060 i=0 q=0 t=19456 001B=81

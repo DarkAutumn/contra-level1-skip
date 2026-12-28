@@ -1,0 +1,15 @@
+# name	input	frame	what it shows	digest	what the RAM says
+more-water	c10	3098	Before the code of the water and the way out of it runs first, two players	b362614b236c6f96	2P $18=05 $1B=00 $1C=00 $25=00 $2C=04 $2D=00 $30=00 $3B=00, screen 04:67, player 1 state 1 lives 1, player 2 state 1 lives 0
+more-red-turret	p3	2690	Before the later routines of the red turret run	064b306ea50d58a5	2P $18=05 $1B=00 $1C=00 $25=00 $2C=04 $2D=00 $30=00 $3B=00, screen 07:9F, player 1 state 1 lives 2, player 2 state 1 lives 2
+more-code	c17	9	The title, before the code for 30 lives is entered	79deb6eb9eb751a3	1P $18=01 $1B=00 $1C=01 $25=00 $2C=00 $2D=00 $30=00 $3B=00, screen 00:00, player 1 state 0 lives 0
+more-wild	c31	645	Before a player drops down from a ledge, any buttons	a30e4afcc37810ac	2P $18=05 $1B=00 $1C=00 $25=00 $2C=04 $2D=00 $30=00 $3B=00, screen 00:00, player 1 state 1 lives 2, player 2 state 1 lives 2
+more-player-state	c15	7084	A life is lost, two players with 30 lives	3a5636c4e13edc40	2P $18=05 $1B=00 $1C=00 $25=00 $2C=04 $2D=00 $30=00 $3B=00, screen 09:E8, player 1 state 2 lives 21, player 2 state 1 lives 22
+more-demo-stopped	c28	3084	Before a button ends the demo	a2ff47ae5be4eae8	1P $18=02 $1B=00 $1C=01 $25=00 $2C=04 $2D=00 $30=01 $3B=00, screen 00:00, player 1 state 1 lives 98
+more-unpause	c44	8837	Paused, before the game goes on	a80b41f14f6dfbdf	1P $18=05 $1B=00 $1C=00 $25=01 $2C=04 $2D=00 $30=00 $3B=00, screen 00:E2, player 1 state 1 lives 2
+more-wall	hwall	3631	Before the screen of the wall, two players	a113f53244ffd5e8	2P $18=05 $1B=00 $1C=00 $25=00 $2C=04 $2D=00 $30=00 $3B=00, screen 0A:FD, player 1 state 1 lives 2, player 2 state 1 lives 2
+more-water-phase	c39	4498	The water in phase 0/1	24125ef81d93d81d	2P $18=05 $1B=00 $1C=00 $25=00 $2C=04 $2D=00 $30=00 $3B=00, screen 05:62, player 1 state 0 lives 0 over, player 2 state 1 lives 0
+more-end-chosen	c21	5756	The game over screen, before END is chosen	2577c7ab35676c06	2P $18=05 $1B=00 $1C=00 $25=00 $2C=06 $2D=00 $30=00 $3B=00, screen 00:00, player 1 state 0 lives 0 over, player 2 state 0 lives 0 over
+more-no-continues	c34	17085	The game is lost, before the game over screen without a choice	514cf284c1b1019c	2P $18=05 $1B=00 $1C=00 $25=00 $2C=0A $2D=00 $30=00 $3B=00, screen 07:CA, player 1 state 0 lives 0 over, player 2 state 0 lives 0 over
+more-demo-again	demos	7619	The title before the demo of level 1, the second time	5209c354e0fe31b4	1P $18=01 $1B=00 $1C=01 $25=00 $2C=00 $2D=00 $30=00 $3B=00, screen 00:00, player 1 state 0 lives 0
+more-screen10	hten	4592	Two players come to screen 10	55792c9f9a2b75a8	2P $18=05 $1B=00 $1C=00 $25=00 $2C=04 $2D=00 $30=00 $3B=00, screen 09:FC, player 1 state 1 lives 2, player 2 state 1 lives 2
+more-soldier	c32	8931	Two players on screen 1, any buttons	f5f096650ce8f954	2P $18=05 $1B=00 $1C=00 $25=00 $2C=04 $2D=00 $30=00 $3B=00, screen 01:B7, player 1 state 2 lives 1, player 2 state 1 lives 2

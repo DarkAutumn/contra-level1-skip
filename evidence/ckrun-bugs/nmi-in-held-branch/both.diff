@@ -1,0 +1,33 @@
+--- ../../ratnes/tools/clocked/clocked.c	2026-12-25 05:41:06.239711223 -0500
++++ nmi-in-held-branch/clocked_both.c	2026-12-25 09:42:40.684282958 -0500
+@@ -901,12 +901,30 @@
+             uint32_t len = (uint32_t)(cyc - start), more = 0;
+             dmc_ticks(s, cyc - 1u);
+             if (s->request < cyc) more = stall(s, op, start, len, len, &from);
++            if (early && more && from == start + 2u) { /* the third cycle is held: the look before the second counts */
++                uint64_t seen_ = nmi_seen(c);
++                if (seen_ != CK_NEVER && seen_ + 2u + early <= cyc + more && seen_ + 2u + early + more > cyc + more) {
++                    extern unsigned long held; held++;
++                    fprintf(stderr, "held branch: frame %u, cycle %llu, at %04X\n", (unsigned)s->frame, (unsigned long long)cyc, at);
++                }
++                early = (uint8_t)(early + more);
++            }
+             for (uint32_t i = 0; i < nw; i++) if (more && w_cyc[i] >= from) w_cyc[i] += more;
+             cyc += more;
+             ask = dmc_next(s);
+         }
+         if (io) {
+             io = 0;
++            { /* dots_to may have moved the next vertical blank in this access: plan the frame's end again */
++                extern unsigned long stale;
++                uint64_t see0 = c->see;
++                plan(c);
++                if (c->see != see0) {
++                    stale++;
++                    fprintf(stderr, "stale plan: frame %u, cycle %llu, access by %04X, NMI seen from cycle %llu, not %llu\n", s->frame,
++                            (unsigned long long)cyc, at, (unsigned long long)c->see, (unsigned long long)see0);
++                }
++            }
+             if (c->err) { r->err_pc = at; break; }
+             ask = dmc_next(s);
+             stop = quiet_until(c);

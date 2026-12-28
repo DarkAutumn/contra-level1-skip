@@ -1,0 +1,16 @@
+# Nothing depends on the bytes of the graphics and the palettes, so the pointers needn't be known
+track 07EC
+keep 07EC
+# Which list, and how far: the loop ends with the list
+split C8C6-C8E1 0006 0005
+split C8D6-C8E1 Y
+track 0005
+loose C9D1 65535
+loose C9D7 65535
+loose C9EA 65535
+loose C9FD 65535
+loose CA21 65535
+loose D0B6 65535
+loose D0F2 65535
+split D08F-D0FB X
+track 0021

@@ -1,0 +1,105 @@
+--- a/ratnes/tools/clocked/clocked.c	2026-12-25 05:41:06.239711223 -0500
++++ all.c	2026-12-25 09:42:27.292955445 -0500
+@@ -41,6 +41,9 @@
+     [0x06] = 2, [0x16] = 2, [0x0E] = 2, [0x1E] = 2, [0x26] = 2, [0x36] = 2, [0x2E] = 2, [0x3E] = 2,
+     [0x46] = 2, [0x56] = 2, [0x4E] = 2, [0x5E] = 2, [0x66] = 2, [0x76] = 2, [0x6E] = 2, [0x7E] = 2,
+     [0xC6] = 2, [0xD6] = 2, [0xCE] = 2, [0xDE] = 2, [0xE6] = 2, [0xF6] = 2, [0xEE] = 2, [0xFE] = 2,
++    /* E: the unofficial ones */
++    [0x07] = 2, [0x17] = 2, [0x0F] = 2, [0x1F] = 2, [0x1B] = 2, [0x03] = 2, [0x13] = 2, [0x27] = 2, [0x37] = 2, [0x2F] = 2, [0x3F] = 2, [0x3B] = 2, [0x23] = 2, [0x33] = 2, [0x47] = 2, [0x57] = 2, [0x4F] = 2, [0x5F] = 2, [0x5B] = 2, [0x43] = 2, [0x53] = 2, [0x67] = 2, [0x77] = 2, [0x6F] = 2, [0x7F] = 2, [0x7B] = 2, [0x63] = 2, [0x73] = 2, [0xC7] = 2, [0xD7] = 2, [0xCF] = 2, [0xDF] = 2, [0xDB] = 2, [0xC3] = 2, [0xD3] = 2, [0xE7] = 2, [0xF7] = 2, [0xEF] = 2, [0xFF] = 2, [0xFB] = 2, [0xE3] = 2, [0xF3] = 2,
++    [0x87] = 1, [0x97] = 1, [0x8F] = 1, [0x83] = 1,
+ };
+ 
+ static const uint16_t RATE[16] = {428, 380, 340, 320, 286, 254, 226, 214, 190, 160, 142, 128, 106, 84, 72, 54};
+@@ -278,8 +281,10 @@
+     dmc_ticks(s, cyc - 1u);
+     uint64_t then = cyc + (is_get(cyc) ? 3u : 2u);
+     if (!(v & 0x10u)) {
++        if (s->left) s->stops = then;
++        else if (s->full && s->tick + (uint64_t)(s->bits - 1u) * s->period < then && s->bits == 1)
++            fprintf(stderr, "A, no DMA for a sample that had ended: frame %u, cycle %llu\n", (unsigned)s->frame, (unsigned long long)cyc);
+         s->left = 0;
+-        s->stops = then;
+         if (s->request != CK_NEVER && s->kind == 1 && s->request > then) s->request = CK_NEVER;
+         return;
+     }
+@@ -322,7 +327,7 @@
+ /* The sample channel stops the processor inside an instruction of `n` cycles that began at `at`, in
+  * one of its first `upto` cycles: how many cycles that adds, and in `*from` the cycle that waits. */
+ static uint32_t stall(CkState *s, uint8_t op, uint64_t at, uint32_t n, uint32_t upto, uint64_t *from) {
+-    dmc_ticks(s, at + upto - 1u);
++    if (s->request == CK_NEVER) dmc_ticks(s, at + upto - 1u); /* B: a byte on its way comes before the ticks after it */
+     uint64_t t = s->request;
+     if (t < at) t = at;
+     for (;; t++) {
+@@ -810,6 +815,30 @@
+                 if (low5 == 0x17u - port) s->shift[port ^ 1u] = (uint8_t)(s->shift[port ^ 1u] >> 1 | 0x80u);
+             }
+         }
++        if (ask <= start + 3u && (op == 0xAD || op == 0x2C || op == 0xAE || op == 0xAC) && ABS16 == 0x2002u) {
++            /* D: the byte is fetched before the read, which then comes later. If it is the read itself that waits, the cycles in
++             * which the CPU repeats it read the register too. */
++            uint64_t from = 0;
++            if (s->request == CK_NEVER) dmc_ticks(s, start + 3u);
++            uint32_t more = s->request <= start + 3u ? stall(s, op, start, 4u, 4u, &from) : 0;
++            if (more && from == start + 3u)
++                for (uint64_t t = from; t < from + more; t++) if (more == 1u || t != from + more - 1u) (void)rd(c, 0x2002u, t);
++            cyc += more;
++            ask = dmc_next(s);
++        }
++        if (ask <= start + 2u && (op == 0x8D || op == 0x8E || op == 0x8C) && ABS16 >= 0x2000u && ABS16 < 0x4020u) {
++            /* F: the same for a write to a register. */
++            uint64_t from = 0;
++            if (s->request == CK_NEVER) dmc_ticks(s, start + 2u);
++            uint32_t more = s->request <= start + 2u ? stall(s, op, start, 4u, 3u, &from) : 0;
++            if (more) {
++                if (s->request == CK_NEVER) dmc_ticks(s, start + more + 2u);
++                if (s->request <= start + more + 2u) more += stall(s, op, start + more, 4u, 3u, &from);
++            }
++            cyc += more;
++            start += more;
++            ask = dmc_next(s);
++        }
+         switch (op) {
+             ALU8(0x09, 0x05, 0x15, 0x0D, 0x1D, 0x19, 0x01, 0x11, DO_ORA)
+             ALU8(0x29, 0x25, 0x35, 0x2D, 0x3D, 0x39, 0x21, 0x31, DO_AND)
+@@ -899,14 +928,39 @@
+         if (cyc > ask) {
+             uint64_t from = 0;
+             uint32_t len = (uint32_t)(cyc - start), more = 0;
+-            dmc_ticks(s, cyc - 1u);
++            if (s->request == CK_NEVER) dmc_ticks(s, cyc - 1u); /* B */
+             if (s->request < cyc) more = stall(s, op, start, len, len, &from);
++            if (early && more && from == start + 2u) { /* the third cycle is held: the look before the second counts */
++                uint64_t seen_ = nmi_seen(c);
++                if (seen_ != CK_NEVER && seen_ + 2u + early <= cyc + more && seen_ + 2u + early + more > cyc + more) {
++                    extern unsigned long held; held++;
++                    fprintf(stderr, "held branch: frame %u, cycle %llu, at %04X\n", (unsigned)s->frame, (unsigned long long)cyc, at);
++                }
++                early = (uint8_t)(early + more);
++            }
+             for (uint32_t i = 0; i < nw; i++) if (more && w_cyc[i] >= from) w_cyc[i] += more;
+             cyc += more;
++            if (more) { /* C: the output cycle may end in what is left of the instruction: the next byte stops it once more */
++                if (s->request == CK_NEVER) dmc_ticks(s, cyc - 1u);
++                uint32_t again = s->request < cyc ? stall(s, op, start + more, len, len, &from) : 0;
++                if (again) fprintf(stderr, "C, second DMA in an instruction: frame %u, cycle %llu\n", (unsigned)s->frame, (unsigned long long)cyc);
++                for (uint32_t i = 0; i < nw; i++) if (again && w_cyc[i] >= from) w_cyc[i] += again;
++                cyc += again;
++            }
+             ask = dmc_next(s);
+         }
+         if (io) {
+             io = 0;
++            { /* dots_to may have moved the next vertical blank in this access: plan the frame's end again */
++                extern unsigned long stale;
++                uint64_t see0 = c->see;
++                plan(c);
++                if (c->see != see0) {
++                    stale++;
++                    fprintf(stderr, "stale plan: frame %u, cycle %llu, access by %04X, NMI seen from cycle %llu, not %llu\n", s->frame,
++                            (unsigned long long)cyc, at, (unsigned long long)c->see, (unsigned long long)see0);
++                }
++            }
+             if (c->err) { r->err_pc = at; break; }
+             ask = dmc_next(s);
+             stop = quiet_until(c);

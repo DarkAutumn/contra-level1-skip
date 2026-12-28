@@ -1,0 +1,194 @@
+span-map 1
+# T1's table: what holds at every instruction from C029 on, where RAM is cleared, to the first stop of t1.claim.
+# The reasons are in README.md, "The facts". A byte without a line is open. Words: docs/span-format.md of ratnes.
+
+# How far the game is
+set 1 00-05
+fact 0018=1
+set 2 00-07,0A
+fact 002C=2
+set 3 00
+fact 0030=3
+fact 003B=3
+set 4 00-02
+fact 0022=4
+set 5 00,01
+fact 0039=5
+fact 001C=5
+set 6 00,01,81
+fact 001B=6
+
+# Level 1 lies flat, outdoors, and only the timer at 75 scrolls by itself
+fact 0040-0041=3
+fact 0076-0077=3
+fact 0068=5
+set 7 00-60
+fact 0075=7
+set 8 00-0C
+fact 0064=8
+set 9 00,0B,FF
+fact 0058=9
+set 10 00,03-04,06-07,09,0C,0F,12
+fact 0082=10
+set 11 00,C8
+fact 0080=11
+set 12 00,E6
+fact 0081=12
+
+# The player, and the one who isn't there
+fact 0090=4
+fact 0091=3
+fact 00DF=3
+fact 00D0=3
+fact 00D4=3
+set 13 00-04,10-14
+fact 00AA=13
+set 14 00-05
+fact 0388-0397=14
+fact 0438-0447=4
+fact 0448-0457=3
+
+# Slots of enemies
+set 15 00-0F
+fact 0083=15
+fact 0079=4
+set 16 00-07,10-12
+fact 0528-0537=16
+set 17 00-0B
+fact 04B8-04C7=17
+set 18 00-0F,80-8F
+fact 0598-05A7=18
+
+# The list of what to draw
+set 19 00-66
+fact 0021=19
+set 20 00-20
+fact 0060=20
+set 21 00,40
+fact 0069=21
+set 22 00,20,24
+fact 0063=22
+fact 0062=20
+
+# Sound: the indexes of its stores
+fact 0120=14
+set 23 00,04,08,0C
+fact 0123=23
+
+# Which go together
+relation 0 00:00,06,07 01-04:00 05:00-07,0A
+pair 0018 002C 0
+relation 1 00-02:00-02 03-05:00
+pair 0018 0022 1
+relation 2 00-04:00,01 05:01
+pair 0018 0039 2
+relation 3 00,05:00,C8 01-04,0A:C8 06,07:00
+pair 002C 0080 3
+relation 4 00,05:00,E6 01-04,0A:E6 06,07:00
+pair 002C 0081 4
+# A screen, and where a record of its enemies begins. Those of the screen before are there for some instructions,
+# and while memory is cleared after a game, upwards, screen 0 stands with any.
+relation 5 00:00,03,04,06,07,09,0C,0F,12 01:00,03,06,09,0C,0F,12 02:00,03 03:00,03 04:00,03,06,09,0C 05:00,03,06,09,0C 06:00,03,06,09 07:00,03,06 08:00,03,06 09:00,03,04,06,07 0A:00,03,04,07 0B:00,03,06,09,0C,0F 0C:00,03,06,09,0C,0F
+pair 0064 0082 5
+# The scroll to the wall: the timer at 75 with the screen, the pixel and the screen to stop at
+relation 6 00:00-0C 01-60:00,0B
+pair 0075 0064 6
+relation 7 00:* 01:00,FE,FF 02:00,FD,FE 03:00,FC,FD 04:00,FB,FC 05:00,FA,FB 06:00,F9,FA 07:00,F8,F9 08:00,F7,F8 09:00,F6,F7 0A:00,F5,F6 0B:00,F4,F5 0C:00,F3,F4 0D:00,F2,F3 0E:00,F1,F2 0F:00,F0,F1 10:00,EF,F0 11:00,EE,EF 12:00,ED,EE 13:00,EC,ED 14:00,EB,EC 15:00,EA,EB 16:00,E9,EA 17:00,E8,E9 18:00,E7,E8 19:00,E6,E7 1A:00,E5,E6 1B:00,E4,E5 1C:00,E3,E4 1D:00,E2,E3 1E:00,E1,E2 1F:00,E0,E1 20:00,DF,E0 21:00,DE,DF 22:00,DD,DE 23:00,DC,DD 24:00,DB,DC 25:00,DA,DB 26:00,D9,DA 27:00,D8,D9 28:00,D7,D8 29:00,D6,D7 2A:00,D5,D6 2B:00,D4,D5 2C:00,D3,D4 2D:00,D2,D3 2E:00,D1,D2 2F:00,D0,D1 30:00,CF,D0 31:00,CE,CF 32:00,CD,CE 33:00,CC,CD 34:00,CB,CC 35:00,CA,CB 36:00,C9,CA 37:00,C8,C9 38:00,C7,C8 39:00,C6,C7 3A:00,C5,C6 3B:00,C4,C5 3C:00,C3,C4 3D:00,C2,C3 3E:00,C1,C2 3F:00,C0,C1 40:00,BF,C0 41:00,BE,BF 42:00,BD,BE 43:00,BC,BD 44:00,BB,BC 45:00,BA,BB 46:00,B9,BA 47:00,B8,B9 48:00,B7,B8 49:00,B6,B7 4A:00,B5,B6 4B:00,B4,B5 4C:00,B3,B4 4D:00,B2,B3 4E:00,B1,B2 4F:00,B0,B1 50:00,AF,B0 51:00,AE,AF 52:00,AD,AE 53:00,AC,AD 54:00,AB,AC 55:00,AA,AB 56:00,A9,AA 57:00,A8,A9 58:00,A7,A8 59:00,A6,A7 5A:00,A5,A6 5B:00,A4,A5 5C:00,A3,A4 5D:00,A2,A3 5E:00,A1,A2 5F:00,A0,A1 60:00,A0
+pair 0075 0065 7
+relation 8 00:00,0B,FF 01-5F:00,FF 60:00,0B,FF
+pair 0075 0058 8
+relation 9 00-0A:00,0B 0B:00,0B,FF 0C:00,FF
+pair 0064 0058 9
+# A slot's type and routine. 0 is a free slot.
+relation 10 00-07,10-12:00 00,03:01-03 01:01-04 02,05:01-0B 04:01-0A 06,07:01-09 10,12:01-06 11:01-0B
+pair 0528 04B8 10
+pair 0529 04B9 10
+pair 052A 04BA 10
+pair 052B 04BB 10
+pair 052C 04BC 10
+pair 052D 04BD 10
+pair 052E 04BE 10
+pair 052F 04BF 10
+pair 0530 04C0 10
+pair 0531 04C1 10
+pair 0532 04C2 10
+pair 0533 04C3 10
+pair 0534 04C4 10
+pair 0535 04C5 10
+pair 0536 04C6 10
+pair 0537 04C7 10
+# Slot 5 of the sound: a sound that plays is one of effects. Else 1:8546 stores at 0123
+relation 11 00:* 01-FF:01,03,05,07,09,0B,0D,0F,11,13,15,17,19,1B,1D,1F,21,23,25,27,29,2B,2D,2F,31,33,35,37,39,3B,3D,3F,41,43,45,47,49,4B,4D,4F,51,53,55,57,59,5B,5D,5F,61,63,65,67,69,6B,6D,6F,71,73,75,77,79,7B,7D,7F,81,83,85,87,89,8B,8D,8F,91,93,95,97,99,9B,9D,9F,A1,A3,A5,A7,A9,AB,AD,AF,B1,B3,B5,B7,B9,BB,BD,BF,C1,C3,C5,C7,C9,CB,CD,CF,D1,D3,D5,D7,D9,DB,DD,DF,E1,E3,E5,E7,E9,EB,ED,EF,F1,F3,F5,F7,F9,FB,FD,FF
+pair 010B 0129 11
+# The column that is drawn next, twice. Memory is cleared upwards, and set up in that order
+relation 12 00:00-20 01:01,02 02:02,03 03:03,04 04:04,05 05:05,06 06:06,07 07:07,08 08:08,09 09:09,0A 0A:0A,0B 0B:0B,0C 0C:0C,0D 0D:0D,0E 0E:0E,0F 0F:0F,10 10:10,11 11:11,12 12:12,13 13:13,14 14:14,15 15:15,16 16:16,17 17:17,18 18:18,19 19:19,1A 1A:1A,1B 1B:1B,1C 1C:1C,1D 1D:1D,1E 1E:1E,1F 1F:1F,20 20:00,20
+pair 0060 0062 12
+
+# No demo from the frame on in which a game starts. It spares the map the demo's branches
+relation 13 00-03:00,01 04,05:00
+pair 0018 001C 13
+
+# VAR_A above 4 only with bit 2 of the state width clear: 7:E401 takes it as the index of a sound
+relation 14 00-04:* 05-FF:00-03,08-0B,10-13,18-1B,20-23,28-2B,30-33,38-3B,80-83,88-8B,90-93,98-9B,A0-A3,A8-AB,B0-B3,B8-BB
+pair 0548 0598 14
+pair 0549 0599 14
+pair 054A 059A 14
+pair 054B 059B 14
+pair 054C 059C 14
+pair 054D 059D 14
+pair 054E 059E 14
+pair 054F 059F 14
+pair 0550 05A0 14
+pair 0551 05A1 14
+pair 0552 05A2 14
+pair 0553 05A3 14
+pair 0554 05A4 14
+pair 0555 05A5 14
+pair 0556 05A6 14
+pair 0557 05A7 14
+
+# How many colours the next NMI loads: it bounds the loop at 7:CC9D
+set 24 00,10,20
+fact 0036=24
+
+# The picture lies E0 lower during level 1: it bounds the row of tiles at 7:C7BB, and so the store at 7:EA93
+set 25 00,E0
+fact 00FC=25
+
+# T2: items, and the door
+set 26 00-04,08-0C,10-14,18-1C,20-24,28-2C,30-34,38-3C,40-44,48-4C,50-54,58-5C,60-64,68-6C,70-74,78-7C
+fact 05A8-05B7=26
+# No barrier is ever picked up
+fact 00B0-00B1=3
+pair 04B8 0598 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0578={00}
+pair 04B8 0578 {03-0B:00;00-02,0C-FF:*} unless 0598={00-0B,0D-FF}
+pair 04B9 0599 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0579={00}
+pair 04B9 0579 {03-0B:00;00-02,0C-FF:*} unless 0599={00-0B,0D-FF}
+pair 04BA 059A {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 057A={00}
+pair 04BA 057A {03-0B:00;00-02,0C-FF:*} unless 059A={00-0B,0D-FF}
+pair 04BB 059B {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 057B={00}
+pair 04BB 057B {03-0B:00;00-02,0C-FF:*} unless 059B={00-0B,0D-FF}
+pair 04BC 059C {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 057C={00}
+pair 04BC 057C {03-0B:00;00-02,0C-FF:*} unless 059C={00-0B,0D-FF}
+pair 04BD 059D {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 057D={00}
+pair 04BD 057D {03-0B:00;00-02,0C-FF:*} unless 059D={00-0B,0D-FF}
+pair 04BE 059E {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 057E={00}
+pair 04BE 057E {03-0B:00;00-02,0C-FF:*} unless 059E={00-0B,0D-FF}
+pair 04BF 059F {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 057F={00}
+pair 04BF 057F {03-0B:00;00-02,0C-FF:*} unless 059F={00-0B,0D-FF}
+pair 04C0 05A0 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0580={00}
+pair 04C0 0580 {03-0B:00;00-02,0C-FF:*} unless 05A0={00-0B,0D-FF}
+pair 04C1 05A1 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0581={00}
+pair 04C1 0581 {03-0B:00;00-02,0C-FF:*} unless 05A1={00-0B,0D-FF}
+pair 04C2 05A2 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0582={00}
+pair 04C2 0582 {03-0B:00;00-02,0C-FF:*} unless 05A2={00-0B,0D-FF}
+pair 04C3 05A3 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0583={00}
+pair 04C3 0583 {03-0B:00;00-02,0C-FF:*} unless 05A3={00-0B,0D-FF}
+pair 04C4 05A4 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0584={00}
+pair 04C4 0584 {03-0B:00;00-02,0C-FF:*} unless 05A4={00-0B,0D-FF}
+pair 04C5 05A5 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0585={00}
+pair 04C5 0585 {03-0B:00;00-02,0C-FF:*} unless 05A5={00-0B,0D-FF}
+pair 04C6 05A6 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0586={00}
+pair 04C6 0586 {03-0B:00;00-02,0C-FF:*} unless 05A6={00-0B,0D-FF}
+pair 04C7 05A7 {03-0B:00-0B,0D-FF;00-02,0C-FF:*} unless 0587={00}
+pair 04C7 0587 {03-0B:00;00-02,0C-FF:*} unless 05A7={00-0B,0D-FF}

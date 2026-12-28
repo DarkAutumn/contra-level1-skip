@@ -1,0 +1,58 @@
+# What each tick of the sound leaves
+track 0120
+track 0700-0765
+track 07EC
+# Pointers into the picture data. What they read goes into the list, nothing depends on it
+loose C5AF 65535
+loose C5D1 65535
+loose C5EB 65535
+loose C5F6 65535
+loose C61B 65535
+loose C626 65535
+loose C641 65535
+loose C652 65535
+loose C65D 65535
+loose C668 65535
+loose C673 65535
+loose CD08 65535
+# One contract and one row for each length
+split C13F-C14B 0021
+split C193-C1A5 0021
+split C536-C6D3 0021
+# X is the place in the list, 0014 and 0001 count groups
+split C573-C5CC X
+split C5AF-C5B7 Y
+split C5A1-C5CC 0014
+split C568-C683 0000
+split C5D0-C5D8 A X
+split C5D8-C683 0001
+split C67F-C6D3 0000 X Y 0001
+split C83C-C856 X
+track 00F7
+split C536 Y
+split C7BB Y
+# The tile row, for the clearing of the bridge's floor at EA93
+wide C7C9
+split C7CB-C7D3 A
+split C7D7-C831 0012 0013
+split C7E8-C7EC A
+follow 0012 0013
+# Texts: which string, and where it goes
+split C217-C220 A 0021
+split CB60-CBC5 0021
+split CB60-CB7D A
+split CB6B-CBB7 0002
+split CB6E-CB74 X
+split CB7D-CBB7 0000 X
+split CB7F-CBB7 Y
+split CBBD-CBC5 X
+split CA61-CB35 0021
+split CAF8-CB34 X
+split CA7E-CA8D X
+wide CA80
+split CA82-CA84 A
+# The other tiles
+split C1F9-C1FE 0021
+split CCB8-CD2B 0021
+split CCEA-CD13 X
+split CD08-CD11 Y
